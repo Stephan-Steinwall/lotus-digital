@@ -46,6 +46,7 @@ export default function Hero() {
       let auto = false;
       let toured = 0;
       let wait: gsap.core.Tween | null = null;
+      let running: gsap.core.Timeline | null = null;
 
       gsap.set(words, { yPercent: 135, y: 0 });
       gsap.set(words[0], { yPercent: 0 });
@@ -57,7 +58,9 @@ export default function Hero() {
 
       const turn = contextSafe!((to: number) => {
         if (turning) {
+          // Someone chose another picture mid-turn: finish this one quickly.
           queued = to;
+          running?.timeScale(4);
           return;
         }
         if (to === current) return;
@@ -68,7 +71,7 @@ export default function Hero() {
         setActive(to);
         gsap.set(faces.map((f) => f[turns % 2]), { backgroundImage: image(story[to].scene) });
         turning = true;
-        gsap
+        running = gsap
           .timeline({
             onComplete: () => {
               turning = false;
@@ -84,7 +87,8 @@ export default function Hero() {
           })
           .to(flips, { rotationY: -180 * turns, duration: still ? 0 : 0.85, ease: "power3.inOut", stagger: still ? 0 : { each: 0.05, from: "random" } }, 0)
           .to(words[from], { yPercent: -135, duration: still ? 0 : 0.45, ease: "power3.inOut" }, still ? 0 : 0.15)
-          .fromTo(words[to], { yPercent: 135 }, { yPercent: 0, duration: still ? 0 : 0.45, ease: "power3.inOut" }, still ? 0 : 0.15);
+          .fromTo(words[to], { yPercent: 135 }, { yPercent: 0, duration: still ? 0 : 0.45, ease: "power3.inOut" }, still ? 0 : 0.15)
+          .timeScale(auto ? 1 : 1.4);
       });
 
       const pause = () => {

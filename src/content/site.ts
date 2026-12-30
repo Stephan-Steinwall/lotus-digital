@@ -75,12 +75,18 @@ export const industries: {
 ];
 
 export const services = [
-  { id: "sites", name: "Business websites", text: "A clear site that explains what you do and makes it easy to contact you.", scene: "hotel" },
-  { id: "stores", name: "Online stores", text: "Products, checkout, local payments and order tracking.", scene: "shop" },
-  { id: "apps", name: "Web applications", text: "Booking tools, portals and products your customers log in to.", scene: "tours" },
-  { id: "enterprise", name: "Company systems", text: "Large sites and internal tools, planned with your team and released in stages.", scene: "company" },
-  { id: "assistants", name: "AI assistants", text: "Answers customers and collects their details, day and night.", scene: "lotus" },
-  { id: "care", name: "Security and care", text: "Fixes for the site you already have, then updates, backups and monitoring every month.", scene: "clinic" },
+  { id: "sites", name: "Business websites", text: "A clear site that explains what you do and makes it easy to contact you.",
+    features: ["Up to 5 pages, made for phones", "Edit text and photos yourself", "Set up so Google can find you", "Domain and hosting, first year"], scene: "hotel" },
+  { id: "stores", name: "Online stores", text: "Products, checkout, local payments and order tracking.",
+    features: ["Products, stock and orders", "Cards and cash on delivery", "Delivery fees at checkout", "Order tracking"], scene: "shop" },
+  { id: "apps", name: "Web applications", text: "Booking tools, portals and products your customers log in to.",
+    features: ["Customer logins", "Bookings and payments", "Staff dashboards", "Use on phone or computer"], scene: "tours" },
+  { id: "enterprise", name: "Company systems", text: "Large sites and internal tools, planned with your team and released in stages.",
+    features: ["Staff roles and permissions", "Approvals and reports", "Links to tools you already use"], scene: "company" },
+  { id: "assistants", name: "AI assistants", text: "Answers customers and collects their details, day and night.",
+    features: ["English, Sinhala and Tamil", "Only uses facts you approve", "Collects names and needs", "Hands over to you on WhatsApp"], scene: "lotus" },
+  { id: "care", name: "Security and care", text: "Fixes for the site you already have, then updates, backups and monitoring every month.",
+    features: ["Your three worst problems fixed", "Updates and monitoring", "Weekly backups", "30 minutes of changes a month"], scene: "clinic" },
 ] as const;
 
 export const process_ = [

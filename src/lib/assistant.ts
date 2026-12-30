@@ -15,7 +15,7 @@ export const SYSTEM_PROMPT = `You are the website assistant for ${site.name}, a 
 
 # Facts you may use
 Services:
-${list(services.map((s) => `${s.name}: ${s.text}`))}
+${list(services.map((s) => `${s.name}: ${s.text} Features: ${s.features.join("; ")}.`))}
 
 Example businesses (the studio builds for any kind):
 ${list(industries.map((i) => `${i.name}: ${i.does.join("; ")}`))}

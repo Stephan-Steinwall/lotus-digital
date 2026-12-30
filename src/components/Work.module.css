@@ -1,11 +1,11 @@
 .strips { display: flex; gap: 10px; height: clamp(420px, 40vw, 560px); margin-top: 3rem; }
 .strip {
-  position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r-panel); background-size: auto 100%; background-position: center; background-repeat: no-repeat;
+  position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r-panel); background-size: cover; background-position: center 30%; background-repeat: no-repeat;
   box-shadow: 0 30px 50px -34px var(--shade);
-  transition: flex-grow 520ms var(--ease-in-out);
+  transition: flex-grow 440ms var(--ease-move);
 }
 .strip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.2); }
-.strip[aria-selected="true"] { flex-grow: 6; background-size: cover; background-position: center 30%; }
+.strip[aria-selected="true"] { flex-grow: 6; }
 @media (hover: hover) and (pointer: fine) { .strip[aria-selected="false"]:hover { flex-grow: 1.35; } }
 
 /* The details lie across the pictures, so their colours show through. */

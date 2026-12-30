@@ -14,8 +14,8 @@
 @media (hover: hover) { .item summary:hover { color: var(--link); } }
 /* The answer opens from its question. Browsers without this simply show it at once. */
 @media (prefers-reduced-motion: no-preference) {
-  .item summary svg { transition: transform 220ms var(--ease-out); }
-  .item::details-content { height: 0; overflow: clip; transition: height 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
-  .item[open]::details-content { height: auto; }
+  .item summary svg { transition: transform 300ms var(--ease-move); }
+  .item::details-content { height: 0; overflow: clip; opacity: 0; transition: height 300ms var(--ease-move), opacity 220ms ease, content-visibility 300ms allow-discrete; }
+  .item[open]::details-content { height: auto; opacity: 1; }
 }
 @media (max-width: 960px) { .faq { grid-template-columns: 1fr; gap: 1.75rem; } }
