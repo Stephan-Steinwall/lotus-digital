@@ -85,8 +85,8 @@ export const services = [
     features: ["Staff roles and permissions", "Approvals and reports", "Links to tools you already use"], scene: "company" },
   { id: "assistants", name: "AI assistants", text: "Answers customers and collects their details, day and night.",
     features: ["English, Sinhala and Tamil", "Only uses facts you approve", "Collects names and needs", "Hands over to you on WhatsApp"], scene: "lotus" },
-  { id: "care", name: "Security and care", text: "Fixes for the site you already have, then updates, backups and monitoring every month.",
-    features: ["Your three worst problems fixed", "Updates and monitoring", "Weekly backups", "30 minutes of changes a month"], scene: "clinic" },
+  { id: "care", name: "Security and care", text: "A one-time fix pack for the site you already have, or a care plan that looks after it every month.",
+    features: ["Fix pack: top three problems", "Care plan: weekly backups", "Care plan: updates, monitoring", "Care plan: small changes"], scene: "clinic" },
 ] as const;
 
 export const process_ = [

@@ -76,7 +76,8 @@ export default function Chat() {
             if (!line) continue;
             const event = JSON.parse(line) as { type: string; value?: string; details?: Handover };
             if (event.type === "text") {
-              text += event.value ?? "";
+              // Replies are shown as plain text, so bold marks would appear as stars.
+              text = (text + (event.value ?? "")).replaceAll("**", "");
               setStreaming(text);
             } else if (event.type === "status") setSendingLead(true);
             else if (event.type === "sent") setLeadSent(true);
