@@ -1,31 +1,35 @@
-import Navbar from "@/components/Navbar/Navbar";
-import Hero from "@/components/Hero/Hero";
-import Services from "@/components/Services/Services";
-import Work from "@/components/Work/Work";
-import Process from "@/components/Process/Process";
-import About from "@/components/About/About";
-import Testimonials from "@/components/Testimonials/Testimonials";
-import FAQ from "@/components/FAQ/FAQ";
-import Contact from "@/components/Contact/Contact";
-import Footer from "@/components/Footer/Footer";
-import ScrollTop from "@/components/ScrollTop/ScrollTop";
+import About from "@/components/About";
+import Assistant from "@/components/Assistant";
+import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Launcher from "@/components/Launcher";
+import Navbar from "@/components/Navbar";
+import Prices from "@/components/Prices";
+import Process from "@/components/Process";
+import Projects from "@/components/Projects";
+import Services from "@/components/Services";
+import Work from "@/components/Work";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <Services />
         <Work />
+        <Projects />
+        <Assistant />
+        <Services />
+        <Prices />
         <Process />
         <About />
-        <Testimonials />
-        <FAQ />
+        <Faq />
         <Contact />
       </main>
       <Footer />
-      <ScrollTop />
+      <Launcher />
     </>
   );
 }

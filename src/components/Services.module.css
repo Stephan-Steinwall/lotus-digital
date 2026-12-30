@@ -1,0 +1,28 @@
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(300px, auto); gap: 12px; margin-top: 3rem; }
+.grid li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; overflow: hidden; border-radius: var(--r-panel); background-repeat: no-repeat; box-shadow: 0 34px 56px -38px var(--shade); }
+.grid li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.grid li > div { padding: 1.1rem 1.3rem 1.25rem; border-radius: 20px; }
+.grid p { margin-top: 0.4rem; max-width: 44ch; }
+
+.sites { grid-column: span 2; grid-row: span 2; background-image: url(/scenes/hotel.webp); background-size: cover; background-position: 50% 0; }
+.grid .sites h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.stores { background-image: url(/scenes/shop.webp); background-size: 150%; background-position: 50% 4%; }
+.apps { background-image: url(/scenes/tours.webp); background-size: 190%; background-position: 30% 26%; }
+.enterprise { grid-column: span 2; background-image: url(/scenes/company.webp); background-size: cover; background-position: 50% 22%; }
+.enterprise .plate { max-width: 25rem; }
+.grid .assistants { grid-column: span 2; color: var(--forest); background: radial-gradient(70% 110% at 100% 0%, #ffe07a, transparent 70%), radial-gradient(60% 100% at 0% 0%, #a6e4d8, transparent 70%), #c5f75a; }
+.grid .care { grid-column: span 2; color: var(--paper); background: radial-gradient(70% 110% at 100% 0%, #2f8f74, transparent 70%), radial-gradient(60% 110% at 0% 100%, #17566b, transparent 75%), #1a5a3c; }
+.grid .assistants h3, .grid .care h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .sites { min-height: 520px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; margin-top: 2rem; }
+  .grid .sites, .grid .enterprise, .grid .assistants, .grid .care { grid-column: auto; grid-row: auto; }
+  .sites { min-height: 440px; }
+  .stores, .apps, .enterprise { min-height: 360px; }
+  .stores { background-size: cover; } .apps { background-size: 150%; }
+  .grid .assistants, .grid .care { min-height: 220px; }
+}

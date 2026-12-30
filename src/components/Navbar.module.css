@@ -1,0 +1,31 @@
+.bar { position: sticky; top: 12px; z-index: 20; margin-top: 12px; }
+.inner { position: relative; display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); padding-inline: 1.4rem 0.65rem; }
+/* The glass is its own layer, so the phone menu inside the bar can have glass of its own. */
+.inner::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px;
+  background: var(--glass-dense); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 18px 40px -26px var(--shade);
+}
+.home { display: flex; text-decoration: none; }
+.toggle { display: none; }
+.nav { display: flex; align-items: center; gap: 0.35rem; }
+.nav a:not(.cta) { color: var(--ink); text-decoration: none; font-weight: 550; font-size: 1rem; padding: 0.55rem 0.85rem; border-radius: 999px; transition: background-color 160ms ease; }
+.nav .cta { margin-left: 0.6rem; }
+@media (hover: hover) and (pointer: fine) {
+  .nav a:not(.cta):hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+}
+@media (max-width: 900px) {
+  .toggle { display: grid; place-items: center; width: 48px; height: 48px; }
+  .nav {
+    position: absolute; inset: calc(100% + 8px) 0 auto; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 1.1rem 1.1rem 1.25rem; border-radius: var(--r-panel); background: var(--glass-dense); border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 30px 60px -30px var(--shade);
+    visibility: hidden; opacity: 0; transform: translateY(-8px) scale(0.98); transform-origin: top;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms;
+  }
+  .nav[data-open="true"] { visibility: visible; opacity: 1; transform: none; }
+  .nav a:not(.cta) { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+  .nav .cta { margin: 0.85rem 0 0; }
+}

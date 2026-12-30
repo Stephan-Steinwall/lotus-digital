@@ -1,0 +1,9 @@
+.grid { display: grid; align-items: end; grid-template-columns: repeat(12, 1fr); gap: 3.5rem clamp(1rem, 2.5vw, 2rem); margin-top: 3rem; }
+/* Wide, narrow, narrow, wide. */
+.grid > * { grid-column: span 7; }
+.grid > :nth-child(4n + 2), .grid > :nth-child(4n + 3) { grid-column: span 5; }
+.all { margin-top: 3rem; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; gap: 2.75rem; margin-top: 2rem; }
+  .grid > *, .grid > :nth-child(4n + 2), .grid > :nth-child(4n + 3) { grid-column: auto; }
+}

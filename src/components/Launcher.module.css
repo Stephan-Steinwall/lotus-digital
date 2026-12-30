@@ -1,0 +1,2 @@
+.launcher { position: fixed; z-index: 10; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms; }
+.launcher[data-shown="true"] { visibility: visible; opacity: 1; transform: none; }

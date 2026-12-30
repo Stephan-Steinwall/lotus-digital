@@ -1,0 +1,21 @@
+.faq { display: grid; grid-template-columns: 4fr 8fr; gap: 2.5rem clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.list { display: grid; gap: 10px; }
+.item { interpolate-size: allow-keywords; border-radius: var(--r-tile); }
+.item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  min-height: 64px; padding: 1.1rem clamp(1.2rem, 2vw, 1.6rem);
+  border-radius: inherit; font-weight: 700; font-size: 1.1875rem; line-height: 1.35;
+  list-style: none; cursor: pointer;
+}
+.item summary::-webkit-details-marker { display: none; }
+.item summary svg { flex: none; color: var(--link); }
+.item[open] summary svg { transform: rotate(180deg); }
+.item p { padding: 0 clamp(3rem, 6vw, 5rem) 1.4rem clamp(1.2rem, 2vw, 1.6rem); max-width: 68ch; color: var(--muted); }
+@media (hover: hover) { .item summary:hover { color: var(--link); } }
+/* The answer opens from its question. Browsers without this simply show it at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .item summary svg { transition: transform 220ms var(--ease-out); }
+  .item::details-content { height: 0; overflow: clip; transition: height 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
+  .item[open]::details-content { height: auto; }
+}
+@media (max-width: 960px) { .faq { grid-template-columns: 1fr; gap: 1.75rem; } }

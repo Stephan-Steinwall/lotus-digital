@@ -1,0 +1,11 @@
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); margin-top: 3rem; }
+.tile { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: 1; margin-bottom: 1.4rem; padding: 10px; }
+.tile span { border-radius: 18px; background-color: color-mix(in srgb, var(--ink) 7%, transparent); }
+.laid { background-image: url(/scenes/lotus.webp); background-size: 200% 200%; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 14px 22px -16px var(--shade); }
+.steps p { margin-top: 0.5rem; color: var(--muted); max-width: 32ch; }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 2rem; }
+  .steps li { display: grid; grid-template-columns: 112px 1fr; gap: 1.25rem; align-items: start; }
+  .tile { margin: 0; padding: 6px; gap: 4px; border-radius: 22px; }
+  .tile span { border-radius: 12px; }
+}

@@ -1,55 +1,39 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import { site } from "@/content/site";
 import "./globals.css";
 
+const display = localFont({ src: "../fonts/funnel-display.woff2", weight: "300 800", variable: "--font-display", display: "swap" });
+const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+const title = `${site.name}: websites, stores and web apps for any business`;
+const description =
+  "A founder-led web studio in Sri Lanka. We build websites, online stores, web applications and AI assistants for hotels, tours, shops, clinics, companies and everyone else.";
+
 export const metadata: Metadata = {
-  title: "Lotus Digital — Web Design for Service Businesses",
-  description:
-    "Lotus Digital is a founder-led digital studio that helps restaurants, gyms, real estate professionals, and service businesses get more inquiries through clear, modern, conversion-focused websites.",
-  keywords: [
-    "web design for service businesses",
-    "restaurant website design",
-    "gym website design",
-    "real estate website design",
-    "conversion-focused web design",
-    "landing page design",
-    "small business web design",
-    "founder-led design studio",
-  ],
-  openGraph: {
-    title: "Lotus Digital — Web Design for Service Businesses",
-    description:
-      "We help restaurants, gyms, real estate brands, and service businesses get more inquiries with clear, modern, conversion-focused websites.",
-    type: "website",
-    siteName: "Lotus Digital",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lotus Digital — Web Design for Service Businesses",
-    description:
-      "We help restaurants, gyms, real estate brands, and service businesses get more inquiries with clear, modern, conversion-focused websites.",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description,
+  alternates: { canonical: "./" },
+  openGraph: { title, description, type: "website", siteName: site.name, url: "/" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1f6ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#081610" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }

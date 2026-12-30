@@ -1,0 +1,44 @@
+/* One bright stage in both themes, so it sets its own colours. */
+.stage {
+  --ink: var(--forest); --muted: #2b4536; --link: var(--forest); --btn: linear-gradient(180deg, #24503b, #10261c 70%); --btn-ink: #f2ffd9;
+  --field: rgb(255 255 255 / 0.78); --field-line: #3f6450; --error: #8f1433;
+  --glass: linear-gradient(140deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.34)); --glass-solid: #f0fbd8; --glass-edge: rgb(255 255 255 / 0.8); --glass-shine: rgb(255 255 255 / 0.95); --shade: rgb(40 80 20 / 0.45);
+  color-scheme: light; color: var(--ink);
+  width: min(100% - 1.5rem, 1400px); margin-inline: auto; border-radius: var(--r-stage); padding: clamp(1.5rem, 5vw, 5rem);
+  background:
+    radial-gradient(60% 80% at 100% 100%, #f7a9c4, transparent 70%),
+    radial-gradient(55% 75% at 58% 0%, #a6e4d8, transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, #ffe07a, transparent 70%),
+    #c5f75a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.stage ::selection { background: var(--forest); color: var(--lime); }
+.grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.grid h2 { font-size: clamp(2.9rem, 6vw, 5.25rem); }
+.lead { margin-top: 1.25rem; font-size: 1.2rem; max-width: 34ch; }
+.direct { margin-top: 1.5rem; font-weight: 700; }
+.direct a { display: inline-block; padding-block: 0.5rem; }
+
+.form { display: grid; gap: 1.25rem; padding: clamp(1.1rem, 2.6vw, 2.2rem); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+.form input, .form select, .form textarea { width: 100%; min-height: 52px; padding: 0.75rem 1rem; background-color: var(--field); border: 1px solid var(--field-line); border-radius: var(--r-field); }
+.form textarea { resize: vertical; display: block; }
+.form [aria-invalid="true"] { border-color: var(--error); }
+.error { margin-top: 0.4rem; color: var(--error); font-weight: 700; font-size: 0.98rem; }
+.failed { padding: 0.9rem 1.1rem; background: var(--field); border: 1px solid var(--error); border-radius: var(--r-field); font-weight: 600; }
+.opened { padding: 0.9rem 1.1rem; background: var(--field); border: 1px solid var(--field-line); border-radius: var(--r-field); font-weight: 600; }
+.opened a { color: var(--link); }
+.more summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: pointer; width: fit-content; }
+.more[open] summary { margin-bottom: 0.75rem; }
+.trap { position: absolute; left: -9999px; }
+.form > button { justify-self: start; }
+.privacy { font-size: 0.98rem; }
+.done { padding: 2rem; }
+.done p { margin-top: 0.6rem; }
+@media (max-width: 860px) {
+  .stage { padding: 2.25rem 0.75rem 0.75rem; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > div:first-child { padding-inline: 0.6rem; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}

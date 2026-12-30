@@ -1,0 +1,4 @@
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-block: 4rem 3rem; }
+.footer p { margin-top: 0.9rem; color: var(--muted); max-width: 40ch; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.footer nav a { color: var(--ink); font-weight: 600; padding-block: 0.6rem; }
