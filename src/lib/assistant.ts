@@ -1,4 +1,5 @@
 import { fasterDelivery, faqs, industries, priceNote, prices, process_, services, site } from "@/content/site";
+import { brandKits } from "@/content/brand-kits";
 import { projects } from "@/content/projects";
 
 const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
@@ -22,7 +23,7 @@ ${list(industries.map((i) => `${i.name}: ${i.does.join("; ")}`))}
 
 Projects built by the studio's founder:
 ${list(projects.map((p) => `${p.name} (${p.kind}, ${p.year}): ${p.summary} Features: ${p.built.join("; ")}. ${p.live ? `Live at ${p.live}` : p.inProgress ? "Still being built, nothing to visit yet." : "Case study only, no public link right now."}`))}
-Each has a case study on the Projects page of this website.
+Each has a case study on the Projects page of this website. ${Object.values(brandKits).map((k) => k.short).join(", ")} also have a brand kit page there, showing the logo, colours and type.
 
 Starting prices in Sri Lankan rupees (LKR):
 ${list(prices.map((p) => `${p.name}: ${p.from ? "from " : ""}LKR ${p.price}${p.per ? ` ${p.per}` : ""}. Includes: ${p.gets.join("; ")}.`))}

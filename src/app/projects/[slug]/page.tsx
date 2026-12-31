@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
+import CaseSwitch from "@/components/kit/CaseSwitch";
 import Navbar from "@/components/Navbar";
 import { projects } from "@/content/projects";
 import styles from "../projects.module.css";
@@ -37,14 +38,15 @@ export default async function CaseStudy({ params }: Props) {
         <Link href="/projects" className={styles.back}><ArrowLeftIcon size={18} weight="bold" aria-hidden />All projects</Link>
         <h1>{p.name}</h1>
         <p className="lead">{p.summary}</p>
-        {p.live && (
-          <div className={styles.actions}>
+        <div className={styles.actions}>
+          <CaseSwitch slug={slug} on="study" />
+          {p.live && (
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn">
               Visit the site<span className="sr-only">, opens in a new tab</span>
               <ArrowUpRightIcon size={20} weight="bold" aria-hidden />
             </a>
-          </div>
-        )}
+          )}
+        </div>
         {main && <Image className={`${styles.shot} ${styles.main}`} src={main.src} alt={main.alt} width={1920} height={1080} sizes="(max-width: 1320px) 95vw, 1280px" preload />}
 
         <div className={styles.study}>

@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
+import { brandKits } from "@/content/brand-kits";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -17,6 +18,7 @@ export default function ProjectCard({ project: p, heading: Heading = "h3", sizes
         <p>{p.summary}</p>
         <p className={styles.links}>
           <Link href={href}>Case study<span className="sr-only">: {p.name}</span></Link>
+          {brandKits[p.slug] && <Link href={`${href}/brand-kit`}>Brand kit<span className="sr-only">: {p.name}</span></Link>}
           {p.live && (
             <a href={p.live} target="_blank" rel="noopener noreferrer">
               Visit the site<span className="sr-only">: {p.name}, opens in a new tab</span>
