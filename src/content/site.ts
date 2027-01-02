@@ -19,6 +19,8 @@ export const site = {
   whatsappLabel: "+94 75 351 5818",
   /** Shown only when set, so the site never lists a dead address. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  /** A made-up Miami tour company with a working AI agent. Visitors can try it. */
+  agentDemo: "https://saltpalm-tours.vercel.app",
 } as const;
 
 export type SceneId = "lotus" | "hotel" | "tours" | "food" | "shop" | "clinic" | "company";

@@ -28,6 +28,8 @@ Finished project by the studio's founder:
 ${list(finished.map(describe))}
 Each has a case study and a brand kit page on the Projects page of this website, showing the logo, colours and type.
 
+Live AI agent demo: ${site.agentDemo}. Saltpalm Tours is a made-up Miami tour company we built to show what an AI agent can do. Its agent, Sol, suggests tours, works out totals and takes booking requests in English and Spanish. It is a demo, not a client. Its tours cannot really be booked.
+
 Starting prices in Sri Lankan rupees (LKR):
 ${list(prices.map((p) => `${p.name}: ${p.from ? "from " : ""}LKR ${p.price}${p.per ? ` ${p.per}` : ""}. Includes: ${p.gets.join("; ")}.`))}
 The fix pack is a one-time job and the care plan is monthly. They are bought separately, and neither includes the other. When someone asks about fixes, security or care, give both prices.

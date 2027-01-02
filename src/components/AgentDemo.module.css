@@ -1,0 +1,15 @@
+/* The real website fills the stage. The panel sits over its headline and leaves the chat clear. */
+.stage { position: relative; display: grid; overflow: hidden; border-radius: var(--r-stage); border: 1px solid var(--glass-edge); box-shadow: 0 50px 80px -50px var(--shade); }
+.wide { width: 100%; height: auto; }
+.tall { display: none; }
+.panel { position: absolute; left: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); width: min(54%, 38rem); padding: clamp(1.5rem, 2.8vw, 2.5rem); }
+.panel p { margin-top: 1rem; max-width: 46ch; }
+.panel .note { margin-top: 0.5rem; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+@media (max-width: 860px) {
+  .stage { overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
+  .wide { display: none; }
+  .tall { display: block; width: min(100%, 24rem); height: auto; margin-inline: auto; border-radius: var(--r-tile); box-shadow: 0 34px 56px -38px var(--shade); }
+  .panel { position: static; order: -1; width: auto; margin-bottom: 1.25rem; }
+  .links a { flex: 1 1 100%; }
+}

@@ -17,7 +17,7 @@ export default function Launcher() {
       }
       setShown(inView.size === 0);
     });
-    for (const id of ["hero", "assistant", "contact", "site-footer"]) {
+    for (const id of ["hero", "agent-demo", "assistant", "contact", "site-footer"]) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }

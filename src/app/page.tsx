@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import AgentDemo from "@/components/AgentDemo";
 import Assistant from "@/components/Assistant";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <Work />
         <Projects />
+        <AgentDemo />
         <Assistant />
         <Services />
         <Prices />
