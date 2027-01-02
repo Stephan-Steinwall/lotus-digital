@@ -21,6 +21,8 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   /** A made-up Miami tour company with a working AI agent. Visitors can try it. */
   agentDemo: "https://saltpalm-tours.vercel.app",
+  /** The owner's side of that demo: made-up guests, plus the visitor's own request. */
+  ownerDemo: "https://saltpalm-tours.vercel.app/owner-demo",
 } as const;
 
 export type SceneId = "lotus" | "hotel" | "tours" | "food" | "shop" | "clinic" | "company";

@@ -1,0 +1,91 @@
+/* One booking seen from both sides. The pictures behind the glass are the site's own artwork. */
+.stage {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); margin-top: 3rem; padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--r-stage); background: url(/scenes/tours.webp) center / cover;
+  box-shadow: 0 50px 80px -50px var(--shade), inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.side { --bubble: rgb(255 255 255 / 0.85); display: flex; flex-direction: column; height: 34rem; padding: clamp(1.25rem, 2.2vw, 1.9rem); overflow: hidden; }
+.bubble { display: block; padding: 0.7rem 1rem; line-height: 1.5; }
+
+.talk { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 0.7rem; min-height: 0; margin-top: 1rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 2.5rem); mask-image: linear-gradient(transparent, #000 2.5rem); }
+.talk li { flex: none; max-width: min(88%, 40ch); }
+.talk .guest { align-self: flex-end; }
+.talk .guest .bubble { background: var(--btn); color: var(--btn-ink); border-radius: 20px 6px 20px 20px; }
+.talk .agent .bubble { background: var(--bubble); border-radius: 6px 20px 20px 20px; }
+.talk .team .bubble { background: var(--lime); color: var(--forest); border-radius: 6px 20px 20px 20px; }
+.later { display: block; margin-block: 0.4rem 0.35rem; font-size: 0.94rem; font-weight: 600; }
+
+.screen { display: flex; flex: 1; flex-direction: column; margin-top: 1.25rem; }
+.title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.facts { margin-top: 0.75rem; }
+.facts > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-inline: -0.75rem; padding: 0.4rem 0.75rem; border-radius: 14px; transition: background-color 260ms ease; }
+.facts dt { color: var(--muted); }
+.facts dd { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.facts [data-used] { background: var(--bubble); }
+.facts [data-used] dt { color: inherit; }
+.facts svg { flex: none; color: var(--link); }
+.sum { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: auto; }
+.sum b { font: 600 clamp(2.5rem, 4vw, 3.4rem)/1 var(--font-display), sans-serif; letter-spacing: -0.02em; }
+
+.toast { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem; padding: 0.85rem 1.1rem; background: var(--lime); color: var(--forest); border-radius: var(--r-field); font-weight: 700; }
+.request { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
+.state { display: flex; align-items: center; gap: 0.45rem; font-weight: 650; }
+.state[data-done] svg { color: var(--link); }
+.send { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 54px; margin-top: auto; background: var(--btn); color: var(--btn-ink); border-radius: var(--r-field); font-weight: 700; }
+
+/* The route under the stage fills up as the booking moves along. */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 1.75rem; }
+.steps li { position: relative; padding-right: 1.25rem; }
+.steps li:not(:last-child)::before, .steps li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 44px; right: 0; height: 2px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.steps li:not(:last-child)::after { background: var(--link); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-move); }
+.steps li[data-past]::after { transform: none; }
+.steps button { display: block; width: 100%; text-align: left; font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+.number { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.8rem; border: 2px solid var(--field-line); border-radius: 50%; background: var(--bg); transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
+.steps li[data-past] .number { border-color: var(--link); }
+.steps [aria-current] .number { background: var(--link); border-color: var(--link); color: var(--bg); }
+@media (hover: hover) and (pointer: fine) { .steps button:hover .number { border-color: var(--ink); } }
+.steps p { margin-top: 0.25rem; color: var(--muted); max-width: 24ch; }
+.caption { display: none; }
+
+.under { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: 2rem; }
+.under p { max-width: 68ch; }
+.under a { font-weight: 700; }
+.under button { flex: none; min-width: 9rem; }
+
+.more { --bubble: rgb(255 255 255 / 0.85); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.more h3 { margin-top: auto; padding-top: 2rem; }
+.more h3 + p { margin-top: 0.5rem; max-width: 44ch; }
+.unsure, .speaking { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.8vw, 2.25rem); }
+.pair { display: flex; flex-direction: column; gap: 0.7rem; }
+.pair .bubble { max-width: min(88%, 38ch); }
+.pair .bubble:first-child { align-self: flex-end; background: var(--btn); color: var(--btn-ink); border-radius: 20px 6px 20px 20px; }
+.pair .answer.bubble { align-self: flex-start; background: var(--lime); color: var(--forest); border-radius: 6px 20px 20px 20px; }
+.pair .bubble:nth-child(2) { align-self: flex-start; background: var(--bubble); border-radius: 6px 20px 20px 20px; }
+.speaks { display: grid; padding: clamp(0.75rem, 1.6vw, 1.25rem); border-radius: var(--r-stage); background: url(/scenes/hotel.webp) center / cover; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.chips button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--field-line); border-radius: 999px; font-weight: 650; }
+.chips [aria-pressed="true"] { background: var(--btn); border-color: transparent; color: var(--btn-ink); }
+
+@media (prefers-color-scheme: dark) { .side, .more { --bubble: rgb(255 255 255 / 0.14); } }
+@media (prefers-reduced-motion: no-preference) {
+  .talk li, .toast, .sum, .send { animation: arrive 420ms var(--ease-out); }
+}
+@keyframes arrive { from { transform: translateY(16px); opacity: 0; } }
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; padding: 0.75rem; }
+  .side { grid-area: 1 / 1; height: 30rem; transition: opacity 260ms ease, transform 420ms var(--ease-out); }
+  .stage[data-side="guest"] .yours, .stage[data-side="owner"] .guest { visibility: hidden; opacity: 0; transform: scale(0.97); }
+  .steps { margin-top: 1.25rem; }
+  .steps li { padding-right: 0; }
+  .steps li > p { display: none; }
+  .steps li:last-child { justify-self: end; }
+  .steps { grid-template-columns: repeat(4, 1fr) 44px; }
+  .number { margin: 0; }
+  .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .caption { display: grid; margin-top: 0.9rem; min-height: 3.6rem; }
+  .under { flex-direction: column; align-items: stretch; margin-top: 1.25rem; }
+  .under button { order: -1; }
+  .more { grid-template-columns: minmax(0, 1fr); }
+  .chips button { padding-inline: 0.85rem; }
+}
