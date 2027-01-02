@@ -3,6 +3,9 @@
 .all { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(1rem, 2.5vw, 2rem); margin-top: 3rem; }
 /* The first one runs the full width, with its text beside the picture. So does the last, when it would sit alone. */
 .all > :first-child, .all > :last-child:nth-child(even) { grid-column: 1 / -1; grid-template-columns: 8fr 4fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: end; }
+.group { margin-top: var(--gap-section); }
+.group > h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
+.first { margin-top: clamp(3rem, 5vw, 4.5rem); }
 .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: var(--gap-section); }
 .end h2 { font-size: clamp(2rem, 3.6vw, 3rem); max-width: 18ch; }
 
@@ -21,14 +24,13 @@
 .text ul { display: grid; gap: 0.7rem; margin-top: 1.1rem; font-size: 1.1875rem; }
 .text li { display: flex; gap: 0.75rem; align-items: baseline; }
 .text li svg { flex: none; color: var(--link); transform: translateY(0.2em); }
-.text[data-tall="true"] { grid-row: span 2; }
 .gallery { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); grid-column: 2; grid-row: 2; }
 .gallery figcaption { margin-top: 0.75rem; font-weight: 650; }
 .phone { grid-column: 1; grid-row: 2; max-width: 300px; }
 @media (max-width: 860px) {
   .all, .all > :first-child, .all > :last-child:nth-child(even), .study { grid-template-columns: 1fr; }
   .study { grid-template-rows: none; }
-  .text[data-tall="true"], .gallery, .phone { grid-area: auto; }
+  .gallery, .phone { grid-area: auto; }
   .phone { margin-inline: auto; }
   .main { margin-top: 2rem; }
 }

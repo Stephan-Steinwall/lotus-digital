@@ -1,3 +1,3 @@
-Logos and lettering for the brand kit pages, redrawn from the finished projects.
-`heart.svg` and `sparkles.svg` are Lucide icons (ISC licence, https://lucide.dev/license), as used on those sites.
-Brittany Signature (Creatype Studio) and Venite Adoremus (Chequered Ink) appear as pictures only. Their font files are not ours to share, so don't add them here.
+Logos, lettering and photos for the brand kit pages are in `public/brand`.
+Logos and photos of the sample businesses belong to them. If one asks, remove its entry from `src/content/projects.ts` and `src/content/brand-kits.ts`, and its pictures from `public/brand` and `public/projects`.
+Brittany Signature (Creatype Studio) appears as a picture only. Its font file is not ours to share, so don't add it here.

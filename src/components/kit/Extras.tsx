@@ -1,50 +1,79 @@
-import { PlayIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
-import type { ReactNode } from "react";
-import type { Project } from "@/content/projects";
+import type { CSSProperties, ReactNode } from "react";
 import Compare from "./Compare";
+import IcedCake from "./IcedCake";
+import { Ink, Slats } from "./Marks";
 import styles from "./kit.module.css";
 
-const Chat = ({ theme, copy }: { theme: "lit" | "unlit"; copy?: boolean }) => (
-  <div className={`${styles.chat} ${styles[theme]}`} aria-hidden={copy}>
-    <p>Man, I’m just so burnt out today. Everything went wrong at work.</p>
-    <p>That really sucks, man. It’s rough when everything just piles up like that. Want to vent about it?</p>
-    <p>Yeah, I just feel like I can’t catch a break lately.</p>
-  </div>
-);
-const Page = ({ shot }: { shot: Project["shots"][number] }) => <Image src={shot.src} alt={shot.alt} width={1920} height={1080} sizes="(max-width: 1320px) 95vw, 1280px" />;
+const wide = "(max-width: 1320px) 95vw, 1280px";
+const coast = (alt: string) => <Image src="/brand/tropical-photo.webp" alt={alt} fill sizes={wide} />;
+const cabinet = (state: "closed" | "open", alt: string) => <Image src={`/brand/isuru-${state}.webp`} alt={alt} width={900} height={940} sizes="(max-width: 860px) 95vw, 760px" />;
+const beach = (time: string, alt: string) => <div className={styles.sky} data-time={time}><Image src="/brand/alexis-beach.webp" alt={alt} width={1600} height={806} sizes={wide} /></div>;
+const cloths = [["Cream", "#ffffff"], ["Leaf green", "#5f9a72"], ["Lake blue", "#5d8fb5"], ["Brick red", "#c0604f"], ["Mustard", "#e3b04b"]];
 
 /** The part of each kit that only that brand has. */
-export const extras: Record<string, (p: Project) => ReactNode> = {
-  "tropical-treasures": () => {
-    const photo = (alt: string) => <Image src="/brand/tropical-photo.webp" alt={alt} fill sizes="(max-width: 1320px) 95vw, 1280px" />;
-    return (
-      <Compare
-        className={styles.photo} names={["Photo as it comes", "With the dark layer"]} label="Compare the photo with and without the dark layer"
-        left={photo("A bay seen from above, with palm trees and red roofs")} right={<div className={styles.dim}>{photo("")}</div>}
-        over={<p>Escape to the Extraordinary</p>}
-      />
-    );
-  },
-  "the-listener": () => <Compare names={["Light", "Dark"]} label="Compare the light and dark versions" left={<Chat theme="lit" />} right={<Chat theme="unlit" copy />} className={styles.room} />,
-  krypton: () => (
-    <div className={styles.arena}>
-      <div className={styles.frame}>
-        <div><span><PlayIcon size={34} weight="fill" aria-hidden /></span><p>Click to Play Trailer</p></div>
-        <i /><i /><i /><i />
-        <b>REGISTER NOW</b>
-      </div>
+export const extras: Record<string, ReactNode> = {
+  "tropical-treasures": (
+    <Compare
+      className={styles.photo} names={["Photo as it comes", "With the dark layer"]} label="Compare the photo with and without the dark layer"
+      left={coast("A bay seen from above, with palm trees and red roofs")} right={<div className={styles.dim}>{coast("")}</div>}
+      over={<p>Escape to the Extraordinary</p>}
+    />
+  ),
+  "isuru-furniture": (
+    <Compare
+      className={styles.cabinet} names={["Closed", "Open"]} label="Open the cabinet"
+      left={cabinet("closed", "A carved wooden cabinet with brass corners, closed and then with its doors and drawers open")} right={cabinet("open", "")}
+    />
+  ),
+  "macro-cake-shop": <IcedCake />,
+  "alexis-guest-house": (
+    <Compare
+      className={styles.beach} names={["Landing at midnight", "Landing in the afternoon"]} label="Compare the night sky with the afternoon sky"
+      left={beach("night", "A fishing boat on the beach with The Alexis’s on its sail, at night and in the afternoon")} right={beach("day", "")}
+    />
+  ),
+  "cafe-meltora": (
+    <div className={styles.melt}>
+      <Image src="/brand/meltora-tubs.webp" alt="Tubs of pistachio, passion fruit and chocolate gelato under a dripping yellow edge" width={1195} height={856} sizes={wide} />
+      <i aria-hidden />
     </div>
   ),
-  "crimson-script-refactor": (p) => {
-    const [now, old] = p.shots;
-    return <Compare names={["The old site", "The new site"]} label="Compare the old and new home pages" left={<Page shot={old} />} right={<Page shot={now} />} />;
-  },
-  "social-lanka": () => (
-    <div className={styles.layers}>
-      <div><strong>Soft colour</strong><p>Pale blue, violet and pink, blurred together</p></div>
-      <div><strong>Frosted panel</strong><p>White at 70%, with a pale edge</p></div>
-      <div><strong>The step to take</strong><p><b>Start Growing Today</b></p></div>
+  "the-octa": (
+    <div className={styles.pair}>
+      <figure>
+        <Image src="/brand/octa-counter.webp" alt="The café’s counter, with mint ribs under an orange wooden top" width={659} height={750} sizes="(max-width: 860px) 95vw, 500px" />
+        <figcaption>The counter in the café</figcaption>
+      </figure>
+      <figure>
+        <div className={styles.counter}><Ink of="octa-wordmark" label="The Octa" width="min(86%, 560px)" /></div>
+        <figcaption>The same counter on the page</figcaption>
+      </figure>
+    </div>
+  ),
+  "shan-furniture": (
+    <ul className={styles.chairs}>
+      {cloths.map(([name, cloth]) => (
+        <li key={name}>
+          <div style={{ "--cloth": cloth } as CSSProperties}>
+            <Image src="/brand/shan-chair.webp" alt={`Teak chair with a ${name.toLowerCase()} seat`} width={400} height={766} sizes="(max-width: 560px) 45vw, 230px" />
+            <i aria-hidden />
+          </div>
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  ),
+  "templers-cafe": (
+    <div className={styles.street}>
+      <figure>
+        <Image src="/brand/templers-shopfront.webp" alt="The front of the café: an orange slatted sign over a wooden door and a row of plants" width={1400} height={691} sizes={wide} />
+        <figcaption>The sign on Templers Road</figcaption>
+      </figure>
+      <figure>
+        <Slats big />
+        <figcaption>The sign at the top of the sample</figcaption>
+      </figure>
     </div>
   ),
 };
@@ -52,8 +81,11 @@ export const extras: Record<string, (p: Project) => ReactNode> = {
 /** Button styles from each site, drawn as samples. */
 export const buttons: Record<string, ReactNode> = {
   "tropical-treasures": <><span>Book a Stay</span><span data-on>Book a Stay</span><span data-pill>From $120</span></>,
-  "the-listener": <><span>Need to vent &amp; release?</span><span data-on>Release to the wind</span></>,
-  krypton: <><span data-on>REGISTER NOW</span><span data-pill>Register</span></>,
-  "crimson-script-refactor": <><span data-on>Get a Quote</span><span>View Our Work</span></>,
-  "social-lanka": <><span data-on>Start Growing Today</span><span>Get Free Consultation</span><span data-pill>WhatsApp</span></>,
+  "isuru-furniture": <><span data-on>See the furniture</span><span>My list</span></>,
+  "macro-cake-shop": <><span data-on>Order this cake</span><span data-pill>Birthday</span><span>Wedding</span></>,
+  "alexis-guest-house": <><span data-on>Book this arrival</span><span>Yes, please</span></>,
+  "cafe-meltora": <><span data-on>Build a cone</span><span>Small plates</span></>,
+  "the-octa": <><span data-on>Book a table</span><span>High tea</span></>,
+  "shan-furniture": <><span data-on>Order this chair</span><span>See the front</span></>,
+  "templers-cafe": <><span data-on>Order from the menu</span><span>Eat Red</span></>,
 };

@@ -10,6 +10,7 @@ import { Ink, logos } from "@/components/kit/Marks";
 import Palette from "@/components/kit/Palette";
 import k from "@/components/kit/kit.module.css";
 import Navbar from "@/components/Navbar";
+import SampleNote from "@/components/SampleNote";
 import { brandKits } from "@/content/brand-kits";
 import { projects } from "@/content/projects";
 import styles from "../../projects.module.css";
@@ -26,15 +27,13 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const kit = brandKits[(await params).slug];
-  return kit ? { title: `${kit.short} brand kit`, description: kit.idea } : {};
+  const { slug } = await params;
+  const p = withKit.find((x) => x.slug === slug);
+  if (!p) return {};
+  const title = `${brandKits[slug].short} brand kit`;
+  // A sample must not turn up when someone searches for the business itself.
+  return p.sample ? { title: `${title}, proposed sample`, description: brandKits[slug].idea, robots: { index: false } } : { title, description: brandKits[slug].idea };
 }
-
-/* These two fonts are shown as pictures, because their files are not ours to share. */
-const drawn: Record<string, { headline?: "krypton-headline"; letters: "tropical-letters" | "krypton-letters" }> = {
-  "tropical-treasures": { letters: "tropical-letters" },
-  krypton: { headline: "krypton-headline", letters: "krypton-letters" },
-};
 
 export default async function BrandKitPage({ params }: Props) {
   const { slug } = await params;
@@ -43,8 +42,7 @@ export default async function BrandKitPage({ params }: Props) {
   const p = withKit[at];
   const kit = brandKits[slug];
   const next = withKit[(at + 1) % withKit.length];
-  const pics = drawn[slug];
-  const shot = p.shots[kit.shot ?? 0];
+  const [shot] = p.shots;
 
   return (
     <>
@@ -54,6 +52,7 @@ export default async function BrandKitPage({ params }: Props) {
         <h1 className={k.title}>{kit.short} brand kit</h1>
         <p className="lead">{kit.idea}</p>
         <div className={styles.actions}><CaseSwitch slug={slug} on="kit" /></div>
+        <SampleNote project={p} />
 
         <section className={k.first} aria-labelledby="logo">
           <div className={k.logos} data-count={logos[slug].length}>
@@ -76,7 +75,7 @@ export default async function BrandKitPage({ params }: Props) {
           <div className={k.say}><h2 id="type">The type</h2><p>{kit.typeNote}</p></div>
           <div className={k.type}>
             <figure>
-              <div className={`${k.tile} ${k.headline}`}>{pics?.headline ? <Ink of={pics.headline} label={kit.headline.sample} width="min(100%, 620px)" /> : <p>{kit.headline.sample}</p>}</div>
+              <div className={`${k.tile} ${k.headline}`}><p>{kit.headline.sample}</p></div>
               <figcaption><strong>{kit.headline.font}</strong> {kit.headline.use}</figcaption>
             </figure>
             <figure>
@@ -84,7 +83,8 @@ export default async function BrandKitPage({ params }: Props) {
               <figcaption><strong>{kit.text.font}</strong> {kit.text.use}</figcaption>
             </figure>
             <figure>
-              <div className={`${k.tile} ${k.letters}`}>{pics ? <Ink of={pics.letters} label={`The letters of ${kit.letters.font}`} width="100%" /> : <p aria-label={`Sample letters in ${kit.letters.font}`} role="img"><span>Aa</span><span>Gg</span><span>Rr</span></p>}</div>
+              {/* Brittany Signature is shown as a picture, because its font file is not ours to share. */}
+              <div className={`${k.tile} ${k.letters}`}>{slug === "tropical-treasures" ? <Ink of="tropical-letters" label={`The letters of ${kit.letters.font}`} width="100%" /> : <p aria-label={`Sample letters in ${kit.letters.font}`} role="img"><span>Aa</span><span>Gg</span><span>Rr</span></p>}</div>
               <figcaption><strong>{kit.letters.font}</strong> {kit.letters.use}</figcaption>
             </figure>
             <figure>
@@ -96,22 +96,24 @@ export default async function BrandKitPage({ params }: Props) {
 
         <section aria-labelledby="extra">
           <div className={k.say}><h2 id="extra">{kit.extra.title}</h2><p>{kit.extra.text}</p></div>
-          {extras[slug](p)}
+          {extras[slug]}
         </section>
 
         <section aria-labelledby="site">
-          <div className={k.say}><h2 id="site">On the finished site</h2></div>
+          <div className={k.say}><h2 id="site">{p.sample ? "On the sample site" : "On the finished site"}</h2></div>
           <Image className={styles.shot} src={shot.src} alt={shot.alt} width={1920} height={1080} sizes="(max-width: 1320px) 95vw, 1280px" />
           <div className={styles.actions}>
             {p.live && (
               <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn">
-                Visit the site<span className="sr-only">, opens in a new tab</span>
+                {p.sample ? "Open the sample" : "Visit the site"}<span className="sr-only">, opens in a new tab</span>
                 <ArrowUpRightIcon size={20} weight="bold" aria-hidden />
               </a>
             )}
             <Link href={`/projects/${slug}`} className="btn quiet">Read the case study</Link>
           </div>
-          <p className={k.note}>This kit was redrawn from the finished project.</p>
+          <p className={k.note}>
+            {p.sample ? `We made this kit for our sample. These are not ${p.name}’s own brand rules.` : "This kit was redrawn from the finished project."}
+          </p>
         </section>
 
         <div className={styles.end}>

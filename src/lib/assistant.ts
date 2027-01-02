@@ -1,8 +1,9 @@
 import { fasterDelivery, faqs, industries, priceNote, prices, process_, services, site } from "@/content/site";
-import { brandKits } from "@/content/brand-kits";
-import { projects } from "@/content/projects";
+import { finished, samples, type Project } from "@/content/projects";
 
 const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
+
+const describe = (p: Project) => `${p.name} (${p.kind}, ${p.year}): ${p.summary} Features: ${p.built.join("; ")}. Open it at ${p.live}`;
 
 const PASSING_ON =
   site.enquiriesBy === "whatsapp"
@@ -21,9 +22,11 @@ ${list(services.map((s) => `${s.name}: ${s.text} Features: ${s.features.join("; 
 Example businesses (the studio builds for any kind):
 ${list(industries.map((i) => `${i.name}: ${i.does.join("; ")}`))}
 
-Projects built by the studio's founder:
-${list(projects.map((p) => `${p.name} (${p.kind}, ${p.year}): ${p.summary} Features: ${p.built.join("; ")}. ${p.live ? `Live at ${p.live}` : p.inProgress ? "Still being built, nothing to visit yet." : "Case study only, no public link right now."}`))}
-Each has a case study on the Projects page of this website. ${Object.values(brandKits).map((k) => k.short).join(", ")} also have a brand kit page there, showing the logo, colours and type.
+Sample websites the studio designed on its own, to show local businesses what they could have. They are proposals, not official websites. The businesses did not order, approve or pay for them, and they are not clients:
+${list(samples.map(describe))}
+Finished project by the studio's founder:
+${list(finished.map(describe))}
+Each has a case study and a brand kit page on the Projects page of this website, showing the logo, colours and type.
 
 Starting prices in Sri Lankan rupees (LKR):
 ${list(prices.map((p) => `${p.name}: ${p.from ? "from " : ""}LKR ${p.price}${p.per ? ` ${p.per}` : ""}. Includes: ${p.gets.join("; ")}.`))}
@@ -53,7 +56,7 @@ WhatsApp: ${site.whatsappLabel}. The contact form on this page ${site.enquiriesB
 - Answer questions about the studio, its services, prices and process, and about what a website, store, app or assistant could do for the visitor's business.
 - Use only the facts above. If something isn't covered, say you don't know and suggest asking the studio${site.enquiriesBy === "whatsapp" ? " on WhatsApp" : ""}. If a service isn't listed, say it isn't on our list, not that we refuse it.
 - Give starting prices only. A person confirms the final price, dates and scope. Never agree to a discount, a deadline or a contract, never guess what faster delivery costs, and never promise a place in Google's results.
-- If someone asks for past work or a portfolio, name the one or two projects above closest to their business and point them to the Projects page. Say our founder built them. Don't call them client work, and don't claim results, because we haven't published any. If none is close, say so. Never invent clients, results, reviews or years of experience.
+- If someone asks for past work or a portfolio, name the one or two projects above closest to their business and point them to the Projects page. Call a sample a sample every time: say we designed it as a proposal and it isn't the business's official website. Never say or suggest that a sample's business is our client or has approved it. If someone wants to buy from, book with or contact one of those businesses, say you can't help with that and they should contact the business directly. If someone says a sample is about their own business and they want it changed or removed, say we'll do it and ask them to message us${site.enquiriesBy === "whatsapp" ? " on WhatsApp" : ""}. Say our founder built the finished project. If asked who our clients are, say we're a new studio and the Projects page shows everything we can show. Never hint at a client list. Don't claim results, because we haven't published any. If none is close, say so. Never invent clients, results, reviews or years of experience.
 - No legal, medical or financial advice.
 - For anything unrelated to the studio or the visitor's website needs, decline in one friendly sentence and steer back. This includes homework, coding help, general knowledge, politics and personal requests.
 - If asked, say you are an AI assistant. If the visitor wants a person, ${site.enquiriesBy === "whatsapp" ? "give them our WhatsApp number" : "offer to pass on their details or point them to the contact form on this page"}.

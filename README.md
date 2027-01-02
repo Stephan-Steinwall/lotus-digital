@@ -14,7 +14,8 @@ The contact form and the assistant open WhatsApp with the message already writte
 ## Where things are
 
 - `src/content/site.ts`: services, prices, process and FAQ. The page and the assistant both read this file, so change a price here once.
-- `src/content/projects.ts`: projects and their case studies. Pictures are in `public/projects`. Leave out `live` to hide the visit link.
+- `src/content/projects.ts`: projects and their case studies. Pictures are in `public/projects`. Give a project `sample` when it is our own proposal: its pages then say it isn't official and stay out of search engines.
+- `src/content/brand-kits.ts`: the brand kit page of each project. Logos and photos are in `public/brand`.
 - `src/lib/assistant.ts`: the assistant's instructions and limits.
 - `src/app/api/chat/route.ts`: the assistant's replies and rate limits.
 - `src/app/api/contact/route.ts`: the contact form, used only when enquiries go by email.
